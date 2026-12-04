@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Generate Fence Posts' mod menu icon: the mod's own fence post model drawn
-flat, textured from vanilla oak planks the way the model is.
+"""Generate Fence Posts' mod menu icon: an oak fence, then a post of the same
+fence standing alone beside it with no rails reaching over, then a half
+height post slab.
+
+The posts and rails are cut from oak_planks the way vanilla textures a fence,
+each post given a lit top and a shaded side so it reads as a post rather than
+a stripe. Left to right it is the whole mod: a fence joining up as vanilla
+has it, the same fence told to stand alone, and the half post the mod adds.
 
 Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
 the same script generated art approach as the rest of the suite. Deterministic:
 re-running produces identical bytes. Source pixels are read straight out of the
-vanilla Minecraft jar and scaled nearest neighbour, never smoothed.
+vanilla Minecraft jar (and the mod's own textures) and scaled nearest
+neighbour, never smoothed.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
@@ -193,34 +200,97 @@ def scale(pixels, n):
     """Nearest neighbour only: these are pixel textures, never smooth them."""
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
-def blank(width, height):
-    return [[CLEAR] * width for _ in range(height)]
-
 def shade(px, factor):
     return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
             min(255, int(px[2] * factor)), px[3])
 
 
+
+def mod_texture(name):
+    """Read one of the mod's own textures, under its assets/<id>/textures/."""
+    with open(os.path.join(HERE, "src/main/resources/assets/fence-posts/textures/" + name), "rb") as f:
+        return decode_png(f.read())
+
+
+def paste(canvas, sprite, left, top):
+    """Lay a sprite on the canvas, its transparent pixels left out."""
+    for y, row in enumerate(sprite):
+        for x, px in enumerate(row):
+            if px[3] > 0 and 0 <= top + y < len(canvas) and 0 <= left + x < len(canvas[0]):
+                canvas[top + y][left + x] = px
+
+
+def crop(pixels, left, top, width, height):
+    return [row[left:left + width] for row in pixels[top:top + height]]
+
+
+def solid(width, height, colour):
+    return [[colour] * width for _ in range(height)]
+
+
+def outline(canvas, colour):
+    """A one pixel rim round everything opaque, so a shape holds its edge when
+    the mod menu draws the icon at 32px."""
+    h, w = len(canvas), len(canvas[0])
+    out = [row[:] for row in canvas]
+    for y in range(h):
+        for x in range(w):
+            if canvas[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and canvas[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = colour
+    return out
+
+
+SKY = (0x1E, 0x24, 0x30, 0xFF)
+RIM = (0x0C, 0x0C, 0x0E, 0xFF)
+GROUND_TOP = 26  # the row the posts stand on
+
+
+def post(planks, height, depth=2):
+    """A 4 wide post of the given height, drawn with a little oblique depth:
+    the front face, a lit top above it, a shaded side to its right."""
+    w = 4
+    out = [[CLEAR] * (w + depth) for _ in range(height + depth)]
+    for y in range(height):
+        for x in range(w):
+            out[depth + y][x] = planks[(16 - height + y) % 16][6 + x]
+        for d in range(depth):
+            out[depth + y - d][w + d] = shade(planks[y % 16][10 + d], 0.62)
+    for d in range(depth):
+        for x in range(w):
+            out[d][x + depth - d] = shade(planks[d][6 + x], 1.25)
+    return out
+
+
 def build_icon():
-    """The mod's own fence_post model is a 4x16x4 column textured from uv
-    [6,0,10,16] of the plank texture. This draws that model flat: the front
-    face, a shaded side face, and a lit top face."""
     planks = vanilla("block/oak_planks.png")
-    canvas = blank(16, 16)
-    for y in range(2, 16):
-        for x in range(4, 9):
-            canvas[y][x] = planks[y][6 + (x - 4) % 4]
-    for y in range(2, 16):
-        for x in range(9, 12):
-            canvas[y][x] = shade(planks[y][6 + (x - 9) % 4], 0.68)
-    for y in range(0, 2):
-        for x in range(4, 12):
-            canvas[y][x] = shade(planks[6 + y][6 + (x - 4) % 4], 1.20)
-    # soft bevel on the outer columns so the post separates from the background
-    for y in range(16):
-        canvas[y][4] = shade(canvas[y][4], 0.72)
-        canvas[y][11] = shade(canvas[y][11], 0.62)
-    return scale(canvas, 8)
+    canvas = solid(32, 32, CLEAR)
+
+    # The joined pair: two posts and vanilla's two rails, three pixels tall,
+    # at rows 6-8 and 12-14 of the post.
+    left, right = 1, 10
+    top = GROUND_TOP - 16
+    for rail in (top + 4, top + 10):
+        for y in range(rail, rail + 3):
+            for x in range(left + 4, right + 1):
+                canvas[y][x] = shade(planks[y % 16][x % 16], 0.9 if y == rail + 2 else 1.0)
+    for x in (left, right):
+        paste(canvas, post(planks, 16), x, top - 2)
+    # The same fence, standing alone: nothing reaches across to it.
+    paste(canvas, post(planks, 16), 19, top - 2)
+    # And a post slab, half the height.
+    paste(canvas, post(planks, 8), 26, GROUND_TOP - 8 - 2)
+    canvas = outline(canvas, RIM)
+
+    grass = vanilla("block/grass_block_side.png")
+    ground = solid(32, 32, SKY)
+    for y in range(GROUND_TOP, 32):
+        for x in range(32):
+            ground[y][x] = grass[y - GROUND_TOP][x % 16]
+    paste(ground, canvas, 0, 0)
+    return scale(ground, 4)
 
 
 if __name__ == "__main__":
