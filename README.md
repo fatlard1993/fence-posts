@@ -14,7 +14,7 @@ A Minecraft Fabric mod that lets any fence or wall stand alone as a post, with h
 - **Post Slabs** - Half-height posts for every vanilla fence and wall (14 fences, 32 walls), stackable into a double
 - **Mixed Slabs** - With Mixed Slabs installed, a post slab goes in the empty half of any other slab
 - **Waterlogging** - Post slabs support waterlogging
-- **Fence Leads** - Click a fence holding a lead, then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it. Players without Pandorical see it too
+- **Fence Leads** - Click a fence holding a lead, with nothing of your own on a lead (that ties the animal up, as ever), then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it. Players without Pandorical see it too
 
 ## Supported Blocks
 
