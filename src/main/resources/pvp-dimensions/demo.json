@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Fencer", "disguise": "minecraft:villager" },
     "name": "Fence Posts",
     "icon": "fence-posts:oak_fence_post_slab",
     "about": [
