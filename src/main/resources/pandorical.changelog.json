@@ -3,6 +3,9 @@
 		"Any fence or wall can stand alone as a post, with half-height post slabs to go under them."
 	],
 	"versions": {
+		"3.1.5": [
+			"Every post slab is in the creative Building Blocks tab, straight after the fence or wall it is cut from."
+		],
 		"3.1.4": [
 			"The demo's guide is Fencer as a villager, where npcd is installed."
 		],
