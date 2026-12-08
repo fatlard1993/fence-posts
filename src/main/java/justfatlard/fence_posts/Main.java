@@ -15,7 +15,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import org.slf4j.Logger;
@@ -29,6 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "fence-posts";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -53,57 +54,57 @@ public class Main implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		// Fence posts -- wood types (axe-mineable, no tool required, burnable)
-		registerFencePost("oak", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.WOOD);
-		registerFencePost("spruce", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.PODZOL);
-		registerFencePost("birch", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.SAND);
-		registerFencePost("jungle", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.DIRT);
-		registerFencePost("acacia", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_ORANGE);
-		registerFencePost("dark_oak", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_BROWN);
-		registerFencePost("mangrove", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_RED);
-		registerFencePost("cherry", SoundType.CHERRY_WOOD, true, false, 2.0f, 3.0f, MapColor.TERRACOTTA_WHITE);
-		registerFencePost("bamboo", SoundType.BAMBOO_WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_YELLOW);
-		registerFencePost("crimson", SoundType.NETHER_WOOD, false, false, 2.0f, 3.0f, MapColor.CRIMSON_STEM);
-		registerFencePost("warped", SoundType.NETHER_WOOD, false, false, 2.0f, 3.0f, MapColor.WARPED_STEM);
-		registerFencePost("pale_oak", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.WOOD);
+		registerFencePost("oak", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.WOOD);
+		registerFencePost("spruce", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.PODZOL);
+		registerFencePost("birch", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.SAND);
+		registerFencePost("jungle", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.DIRT);
+		registerFencePost("acacia", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_ORANGE);
+		registerFencePost("dark_oak", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_BROWN);
+		registerFencePost("mangrove", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_RED);
+		registerFencePost("cherry", BlockSoundSets.CHERRY_WOOD, true, false, 2.0f, 3.0f, MapColor.TERRACOTTA_WHITE);
+		registerFencePost("bamboo", BlockSoundSets.BAMBOO_WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_YELLOW);
+		registerFencePost("crimson", BlockSoundSets.NETHER_WOOD, false, false, 2.0f, 3.0f, MapColor.CRIMSON_STEM);
+		registerFencePost("warped", BlockSoundSets.NETHER_WOOD, false, false, 2.0f, 3.0f, MapColor.WARPED_STEM);
+		registerFencePost("pale_oak", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.WOOD);
 		// Nether brick fence post -- pickaxe-mineable, requires tool
-		registerFencePost("nether_brick", SoundType.NETHER_BRICKS, false, true, 2.0f, 6.0f, MapColor.NETHER);
+		registerFencePost("nether_brick", BlockSoundSets.NETHER_BRICKS, false, true, 2.0f, 6.0f, MapColor.NETHER);
 
 		// Wall posts -- all pickaxe-mineable, require tool
-		registerWallPost("cobblestone", SoundType.STONE, 2.0f, 6.0f, MapColor.STONE);
-		registerWallPost("mossy_cobblestone", SoundType.STONE, 2.0f, 6.0f, MapColor.STONE);
-		registerWallPost("stone_brick", SoundType.STONE, 1.5f, 6.0f, MapColor.STONE);
-		registerWallPost("mossy_stone_brick", SoundType.STONE, 1.5f, 6.0f, MapColor.STONE);
-		registerWallPost("brick", SoundType.STONE, 2.0f, 6.0f, MapColor.FIRE);
-		registerWallPost("mud_brick", SoundType.MUD_BRICKS, 1.5f, 3.0f, MapColor.TERRACOTTA_LIGHT_GRAY);
-		registerWallPost("sandstone", SoundType.STONE, 0.8f, 0.8f, MapColor.SAND);
-		registerWallPost("red_sandstone", SoundType.STONE, 0.8f, 0.8f, MapColor.COLOR_ORANGE);
-		registerWallPost("granite", SoundType.STONE, 1.5f, 6.0f, MapColor.DIRT);
-		registerWallPost("diorite", SoundType.STONE, 1.5f, 6.0f, MapColor.QUARTZ);
-		registerWallPost("andesite", SoundType.STONE, 1.5f, 6.0f, MapColor.STONE);
-		registerWallPost("prismarine", SoundType.STONE, 1.5f, 6.0f, MapColor.COLOR_CYAN);
-		registerWallPost("nether_brick", SoundType.NETHER_BRICKS, 2.0f, 6.0f, MapColor.NETHER);
-		registerWallPost("red_nether_brick", SoundType.NETHER_BRICKS, 2.0f, 6.0f, MapColor.NETHER);
-		registerWallPost("end_stone_brick", SoundType.STONE, 3.0f, 9.0f, MapColor.SAND);
-		registerWallPost("blackstone", SoundType.STONE, 1.5f, 6.0f, MapColor.COLOR_BLACK);
-		registerWallPost("polished_blackstone", SoundType.STONE, 2.0f, 6.0f, MapColor.COLOR_BLACK);
-		registerWallPost("polished_blackstone_brick", SoundType.STONE, 1.5f, 6.0f, MapColor.COLOR_BLACK);
-		registerWallPost("cobbled_deepslate", SoundType.DEEPSLATE, 3.5f, 6.0f, MapColor.DEEPSLATE);
-		registerWallPost("polished_deepslate", SoundType.POLISHED_DEEPSLATE, 3.5f, 6.0f, MapColor.DEEPSLATE);
-		registerWallPost("deepslate_brick", SoundType.DEEPSLATE_BRICKS, 3.5f, 6.0f, MapColor.DEEPSLATE);
-		registerWallPost("deepslate_tile", SoundType.DEEPSLATE_TILES, 3.5f, 6.0f, MapColor.DEEPSLATE);
-		registerWallPost("tuff", SoundType.TUFF, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
-		registerWallPost("polished_tuff", SoundType.POLISHED_TUFF, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
-		registerWallPost("tuff_brick", SoundType.TUFF_BRICKS, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
+		registerWallPost("cobblestone", BlockSoundSets.STONE, 2.0f, 6.0f, MapColor.STONE);
+		registerWallPost("mossy_cobblestone", BlockSoundSets.STONE, 2.0f, 6.0f, MapColor.STONE);
+		registerWallPost("stone_brick", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.STONE);
+		registerWallPost("mossy_stone_brick", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.STONE);
+		registerWallPost("brick", BlockSoundSets.STONE, 2.0f, 6.0f, MapColor.FIRE);
+		registerWallPost("mud_brick", BlockSoundSets.MUD_BRICKS, 1.5f, 3.0f, MapColor.TERRACOTTA_LIGHT_GRAY);
+		registerWallPost("sandstone", BlockSoundSets.STONE, 0.8f, 0.8f, MapColor.SAND);
+		registerWallPost("red_sandstone", BlockSoundSets.STONE, 0.8f, 0.8f, MapColor.COLOR_ORANGE);
+		registerWallPost("granite", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.DIRT);
+		registerWallPost("diorite", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.QUARTZ);
+		registerWallPost("andesite", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.STONE);
+		registerWallPost("prismarine", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.COLOR_CYAN);
+		registerWallPost("nether_brick", BlockSoundSets.NETHER_BRICKS, 2.0f, 6.0f, MapColor.NETHER);
+		registerWallPost("red_nether_brick", BlockSoundSets.NETHER_BRICKS, 2.0f, 6.0f, MapColor.NETHER);
+		registerWallPost("end_stone_brick", BlockSoundSets.STONE, 3.0f, 9.0f, MapColor.SAND);
+		registerWallPost("blackstone", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.COLOR_BLACK);
+		registerWallPost("polished_blackstone", BlockSoundSets.STONE, 2.0f, 6.0f, MapColor.COLOR_BLACK);
+		registerWallPost("polished_blackstone_brick", BlockSoundSets.STONE, 1.5f, 6.0f, MapColor.COLOR_BLACK);
+		registerWallPost("cobbled_deepslate", BlockSoundSets.DEEPSLATE, 3.5f, 6.0f, MapColor.DEEPSLATE);
+		registerWallPost("polished_deepslate", BlockSoundSets.POLISHED_DEEPSLATE, 3.5f, 6.0f, MapColor.DEEPSLATE);
+		registerWallPost("deepslate_brick", BlockSoundSets.DEEPSLATE_BRICKS, 3.5f, 6.0f, MapColor.DEEPSLATE);
+		registerWallPost("deepslate_tile", BlockSoundSets.DEEPSLATE_TILES, 3.5f, 6.0f, MapColor.DEEPSLATE);
+		registerWallPost("tuff", BlockSoundSets.TUFF, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
+		registerWallPost("polished_tuff", BlockSoundSets.POLISHED_TUFF, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
+		registerWallPost("tuff_brick", BlockSoundSets.TUFF_BRICKS, 1.5f, 6.0f, MapColor.TERRACOTTA_GRAY);
 
 		// The game's fences and walls that never had a crafted post: a slab, and no legacy post to keep.
-		registerFencePostSlab("poplar", SoundType.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_LIGHT_GRAY);
-		registerWallPostSlab("resin_brick", SoundType.RESIN_BRICKS, 1.5f, 6.0f, MapColor.TERRACOTTA_ORANGE);
-		registerWallPostSlab("cinnabar", SoundType.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
-		registerWallPostSlab("cinnabar_brick", SoundType.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
-		registerWallPostSlab("polished_cinnabar", SoundType.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
-		registerWallPostSlab("sulfur", SoundType.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
-		registerWallPostSlab("sulfur_brick", SoundType.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
-		registerWallPostSlab("polished_sulfur", SoundType.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
+		registerFencePostSlab("poplar", BlockSoundSets.WOOD, true, false, 2.0f, 3.0f, MapColor.COLOR_LIGHT_GRAY);
+		registerWallPostSlab("resin_brick", BlockSoundSets.RESIN_BRICKS, 1.5f, 6.0f, MapColor.TERRACOTTA_ORANGE);
+		registerWallPostSlab("cinnabar", BlockSoundSets.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
+		registerWallPostSlab("cinnabar_brick", BlockSoundSets.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
+		registerWallPostSlab("polished_cinnabar", BlockSoundSets.CINNABAR, 1.5f, 6.0f, MapColor.COLOR_RED);
+		registerWallPostSlab("sulfur", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
+		registerWallPostSlab("sulfur_brick", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
+		registerWallPostSlab("polished_sulfur", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
 
 		// The crafted posts are kept so a world that has them keeps them; there is no recipe and
 		// no creative entry for them any more. A post is a fence told to stand alone, see PostToggle.
@@ -158,7 +159,7 @@ public class Main implements ModInitializer {
 	 * @param mapColor Color shown on maps
 	 * @return The registered PostBlock, or null if already registered
 	 */
-	public static PostBlock registerFencePost(String baseName, SoundType soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
+	public static PostBlock registerFencePost(String baseName, ResourceKey<BlockSoundSet> soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
 		PostBlock post = registerPost(baseName + "_fence_post", "minecraft:" + baseName + "_fence", FENCE_POST_INSET, soundGroup, burnable, requiresTool, hardness, resistance, mapColor, FENCE_POSTS);
 		if (post != null) registerFencePostSlab(baseName, soundGroup, burnable, requiresTool, hardness, resistance, mapColor);
 		return post;
@@ -175,21 +176,21 @@ public class Main implements ModInitializer {
 	 * @param mapColor Color shown on maps
 	 * @return The registered PostBlock, or null if already registered
 	 */
-	public static PostBlock registerWallPost(String baseName, SoundType soundGroup, float hardness, float resistance, MapColor mapColor) {
+	public static PostBlock registerWallPost(String baseName, ResourceKey<BlockSoundSet> soundGroup, float hardness, float resistance, MapColor mapColor) {
 		PostBlock post = registerPost(baseName + "_wall_post", "minecraft:" + baseName + "_wall", WALL_POST_INSET, soundGroup, false, true, hardness, resistance, mapColor, WALL_POSTS);
 		if (post != null) registerWallPostSlab(baseName, soundGroup, hardness, resistance, mapColor);
 		return post;
 	}
 
-	private static PostSlabBlock registerFencePostSlab(String baseName, SoundType soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
+	private static PostSlabBlock registerFencePostSlab(String baseName, ResourceKey<BlockSoundSet> soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
 		return registerSlab(baseName + "_fence_post_slab", "minecraft:" + baseName + "_fence", FENCE_POST_INSET, soundGroup, burnable, requiresTool, hardness, resistance, mapColor, FENCE_POST_SLABS);
 	}
 
-	private static PostSlabBlock registerWallPostSlab(String baseName, SoundType soundGroup, float hardness, float resistance, MapColor mapColor) {
+	private static PostSlabBlock registerWallPostSlab(String baseName, ResourceKey<BlockSoundSet> soundGroup, float hardness, float resistance, MapColor mapColor) {
 		return registerSlab(baseName + "_wall_post_slab", "minecraft:" + baseName + "_wall", WALL_POST_INSET, soundGroup, false, true, hardness, resistance, mapColor, WALL_POST_SLABS);
 	}
 
-	private static PostBlock registerPost(String name, String vanillaBaseId, double inset, SoundType soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor, List<Block> into) {
+	private static PostBlock registerPost(String name, String vanillaBaseId, double inset, ResourceKey<BlockSoundSet> soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor, List<Block> into) {
 		if (!registered.add(name)) return null;
 		registerPandoricalContent(name, vanillaBaseId, false);
 
@@ -199,7 +200,7 @@ public class Main implements ModInitializer {
 		return post;
 	}
 
-	private static PostSlabBlock registerSlab(String name, String vanillaBaseId, double inset, SoundType soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor, List<Block> into) {
+	private static PostSlabBlock registerSlab(String name, String vanillaBaseId, double inset, ResourceKey<BlockSoundSet> soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor, List<Block> into) {
 		if (!registered.add(name)) return null;
 		registerPandoricalContent(name, vanillaBaseId, true);
 
@@ -214,7 +215,7 @@ public class Main implements ModInitializer {
 		return ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
 	}
 
-	private static BlockBehaviour.Properties properties(ResourceKey<Block> key, SoundType soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
+	private static BlockBehaviour.Properties properties(ResourceKey<Block> key, ResourceKey<BlockSoundSet> soundGroup, boolean burnable, boolean requiresTool, float hardness, float resistance, MapColor mapColor) {
 		BlockBehaviour.Properties settings = BlockBehaviour.Properties.of()
 			.setId(key)
 			.strength(hardness, resistance)

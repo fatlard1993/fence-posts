@@ -72,8 +72,8 @@ public final class PostToggle {
 		}
 
 		BlockState now = server.getBlockState(pos);
-		server.playSound(null, pos, now.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.8F,
-			Posts.get(server).isPost(pos) ? 0.8F : 1.1F);
+		now.getSounds(server).placeSound().ifPresent(sound -> server.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 0.8F,
+			Posts.get(server).isPost(pos) ? 0.8F : 1.1F));
 		if (player instanceof ServerPlayer told) {
 			told.sendSystemMessage(Component.literal(Posts.get(server).isPost(pos) ? "Standing alone" : "Joined in"), true);
 		}
