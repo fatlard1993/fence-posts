@@ -4,6 +4,7 @@ import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -22,7 +24,9 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class Main implements ModInitializer {
@@ -38,6 +42,8 @@ public class Main implements ModInitializer {
 	private static final List<Block> WALL_POST_SLABS = new ArrayList<>();
 
 	private static final Set<String> registered = new HashSet<>();
+	/** Each post slab, with the vanilla fence or wall it is cut from: the creative entry it follows. */
+	private static final Map<Block, Identifier> SLAB_KIN = new LinkedHashMap<>();
 
 	public static List<Block> getFencePosts() { return Collections.unmodifiableList(FENCE_POSTS); }
 	public static List<Block> getFencePostSlabs() { return Collections.unmodifiableList(FENCE_POST_SLABS); }
@@ -106,6 +112,10 @@ public class Main implements ModInitializer {
 		FenceLeads.register();
 
 		PandoricalApi.content().registerModAssets(MOD_ID);
+
+		// Each post slab straight after the fence or wall it is cut from
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output ->
+			SLAB_KIN.forEach((slab, kin) -> output.insertAfter(BuiltInRegistries.ITEM.getValue(kin), slab)));
 
 		int total = FENCE_POSTS.size() + FENCE_POST_SLABS.size() + WALL_POSTS.size() + WALL_POST_SLABS.size();
 		LOGGER.info("Registered {} blocks ({} fence posts, {} fence post slabs, {} wall posts, {} wall post slabs)",
@@ -196,6 +206,7 @@ public class Main implements ModInitializer {
 		ResourceKey<Block> key = blockKey(name);
 		PostSlabBlock slab = new PostSlabBlock(properties(key, soundGroup, burnable, requiresTool, hardness, resistance, mapColor), inset);
 		registerWithItem(key, slab, burnable, into);
+		SLAB_KIN.put(slab, Identifier.parse(vanillaBaseId));
 		return slab;
 	}
 
