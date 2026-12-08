@@ -68,7 +68,7 @@ public class PostSlabBlock extends Block implements SimpleWaterloggedBlock {
 		}
 
 		FluidState fluidState = ctx.getLevel().getFluidState(blockPos);
-		BlockState newState = this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+		BlockState newState = this.defaultBlockState().setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
 
 		Direction side = ctx.getClickedFace();
 		if (side == Direction.DOWN) {
@@ -106,7 +106,7 @@ public class PostSlabBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override
