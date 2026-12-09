@@ -82,5 +82,10 @@
 	"block.fence-posts.polished_cinnabar_wall_post_slab": "Polished Cinnabar Wall Post Slab",
 	"block.fence-posts.sulfur_wall_post_slab": "Sulfur Wall Post Slab",
 	"block.fence-posts.sulfur_brick_wall_post_slab": "Sulfur Brick Wall Post Slab",
-	"block.fence-posts.polished_sulfur_wall_post_slab": "Polished Sulfur Wall Post Slab"
+	"block.fence-posts.polished_sulfur_wall_post_slab": "Polished Sulfur Wall Post Slab",
+	"block.fence-posts.packed_ice_brick_wall_post_slab": "Packed Ice Brick Wall Post Slab",
+	"block.fence-posts.snow_brick_wall_post_slab": "Snow Brick Wall Post Slab",
+	"block.fence-posts.calcite_wall_post_slab": "Calcite Wall Post Slab",
+	"block.fence-posts.polished_calcite_wall_post_slab": "Polished Calcite Wall Post Slab",
+	"block.fence-posts.polished_calcite_brick_wall_post_slab": "Polished Calcite Brick Wall Post Slab"
 }

@@ -57,6 +57,11 @@
 		"fence-posts:polished_cinnabar_wall_post_slab",
 		"fence-posts:sulfur_wall_post_slab",
 		"fence-posts:sulfur_brick_wall_post_slab",
-		"fence-posts:polished_sulfur_wall_post_slab"
+		"fence-posts:polished_sulfur_wall_post_slab",
+		"fence-posts:packed_ice_brick_wall_post_slab",
+		"fence-posts:snow_brick_wall_post_slab",
+		"fence-posts:calcite_wall_post_slab",
+		"fence-posts:polished_calcite_wall_post_slab",
+		"fence-posts:polished_calcite_brick_wall_post_slab"
 	]
 }

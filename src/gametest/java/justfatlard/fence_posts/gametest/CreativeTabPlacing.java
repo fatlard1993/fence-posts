@@ -24,7 +24,8 @@ public final class CreativeTabPlacing implements FabricClientGameTest {
 		"deepslate_brick", "deepslate_tile", "tuff", "polished_tuff", "tuff_brick", "brick", "mud_brick",
 		"resin_brick", "sandstone", "red_sandstone", "cinnabar", "polished_cinnabar", "cinnabar_brick", "sulfur",
 		"polished_sulfur", "sulfur_brick", "prismarine", "nether_brick", "red_nether_brick", "blackstone",
-		"polished_blackstone", "polished_blackstone_brick", "end_stone_brick");
+		"polished_blackstone", "polished_blackstone_brick", "end_stone_brick", "packed_ice_brick", "snow_brick",
+		"calcite", "polished_calcite", "polished_calcite_brick");
 
 	@Override
 	public void runTest(ClientGameTestContext context) {

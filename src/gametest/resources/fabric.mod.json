@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.fence_posts.gametest.SmokeTest",
-			"justfatlard.fence_posts.gametest.CreativeTabPlacing"
+			"justfatlard.fence_posts.gametest.CreativeTabPlacing",
+			"justfatlard.fence_posts.gametest.EveryWallHasASlab"
 		]
 	},
 	"depends": {
