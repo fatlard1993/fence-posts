@@ -3,6 +3,9 @@
 		"Any fence or wall can stand alone as a post, with half-height post slabs to go under them."
 	],
 	"versions": {
+		"3.1.6": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"3.1.5": [
 			"Every post slab is in the creative Building Blocks tab, straight after the fence or wall it is cut from."
 		],
