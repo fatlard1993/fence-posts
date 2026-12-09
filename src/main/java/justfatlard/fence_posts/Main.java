@@ -105,6 +105,13 @@ public class Main implements ModInitializer {
 		registerWallPostSlab("sulfur", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
 		registerWallPostSlab("sulfur_brick", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
 		registerWallPostSlab("polished_sulfur", BlockSoundSets.SULFUR, 1.5f, 6.0f, MapColor.COLOR_YELLOW);
+		// 26.4's ice, snow and calcite walls, each as strong as its vanilla block. A snow brick post
+		// slab drops to a shovel, as snow bricks do: its tool is its mineable tag (generate_resources.py).
+		registerWallPostSlab("packed_ice_brick", BlockSoundSets.PACKED_ICE, 0.5f, 0.5f, MapColor.ICE);
+		registerWallPostSlab("snow_brick", BlockSoundSets.SNOW, 0.6f, 0.6f, MapColor.SNOW);
+		registerWallPostSlab("calcite", BlockSoundSets.CALCITE, 0.75f, 0.75f, MapColor.TERRACOTTA_WHITE);
+		registerWallPostSlab("polished_calcite", BlockSoundSets.CALCITE, 0.75f, 0.75f, MapColor.TERRACOTTA_WHITE);
+		registerWallPostSlab("polished_calcite_brick", BlockSoundSets.CALCITE, 0.75f, 0.75f, MapColor.TERRACOTTA_WHITE);
 
 		// The crafted posts are kept so a world that has them keeps them; there is no recipe and
 		// no creative entry for them any more. A post is a fence told to stand alone, see PostToggle.
@@ -167,7 +174,8 @@ public class Main implements ModInitializer {
 
 	/**
 	 * Register a wall post and its slab variant.
-	 * All wall posts require a pickaxe to drop.
+	 * All wall posts require their tool to drop: a pickaxe, or whichever tool the generated
+	 * mineable tag names (a shovel for snow bricks).
 	 *
 	 * @param baseName Base name (e.g., "cobblestone" for "cobblestone_wall_post")
 	 * @param soundGroup Sound group for this material

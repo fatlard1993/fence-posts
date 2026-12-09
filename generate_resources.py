@@ -61,7 +61,8 @@ FENCE_TYPES = [
     ("poplar", "minecraft:block/poplar_planks", True, "axe"),
 ]
 
-# Wall types: (base_name, texture) -- all pickaxe-mineable
+# Wall types: (base_name, texture[, mineable_tool]) -- pickaxe-mineable unless a tool is named.
+# Snow bricks drop only to a shovel in vanilla, so their post slab is a shovel's too.
 WALL_TYPES = [
     ("cobblestone", "minecraft:block/cobblestone"),
     ("mossy_cobblestone", "minecraft:block/mossy_cobblestone"),
@@ -95,6 +96,11 @@ WALL_TYPES = [
     ("sulfur", "minecraft:block/sulfur"),
     ("sulfur_brick", "minecraft:block/sulfur_bricks"),
     ("polished_sulfur", "minecraft:block/polished_sulfur"),
+    ("packed_ice_brick", "minecraft:block/packed_ice_bricks"),
+    ("snow_brick", "minecraft:block/snow_bricks", "shovel"),
+    ("calcite", "minecraft:block/calcite"),
+    ("polished_calcite", "minecraft:block/polished_calcite"),
+    ("polished_calcite_brick", "minecraft:block/polished_calcite_bricks"),
 ]
 
 # Materials that had a crafted post before 3.0. Those blocks stay registered, with no recipe, so
@@ -245,8 +251,7 @@ def main():
     stats = {"fence_posts": 0, "fence_slabs": 0, "wall_posts": 0, "wall_slabs": 0}
 
     # Collect block IDs for tags
-    axe_mineable = []
-    pickaxe_mineable = []
+    mineable = {"axe": [], "pickaxe": [], "shovel": []}
     fence_tag_entries = []
     wall_tag_entries = []
 
@@ -265,7 +270,7 @@ def main():
     print(f"Generated {len(parents)} parent models")
 
     kinds = [(base, texture, tool, "fence") for base, texture, _, tool in FENCE_TYPES]
-    kinds += [(base, texture, "pickaxe", "wall") for base, texture in WALL_TYPES]
+    kinds += [(wall[0], wall[1], wall[2] if len(wall) > 2 else "pickaxe", "wall") for wall in WALL_TYPES]
     for base, texture, tool, kind in kinds:
         post_name = f"{base}_{kind}_post"
         slab_name = f"{base}_{kind}_post_slab"
@@ -308,15 +313,15 @@ def main():
         lang[f"block.{MOD_ID}.{slab_name}"] = slab_name.replace("_", " ").title()
         stats[f"{kind}_slabs"] += 1
 
-        (axe_mineable if tool == "axe" else pickaxe_mineable).extend(ids)
+        mineable[tool].extend(ids)
         (fence_tag_entries if kind == "fence" else wall_tag_entries).extend(ids)
 
     # Write language file
     write_json(f"{assets_path}/lang/en_us.json", lang)
 
     # Write mineable tags
-    write_json(f"{mc_tags_path}/mineable/axe.json", create_tag(axe_mineable))
-    write_json(f"{mc_tags_path}/mineable/pickaxe.json", create_tag(pickaxe_mineable))
+    for tool, ids in mineable.items():
+        write_json(f"{mc_tags_path}/mineable/{tool}.json", create_tag(ids))
 
     # Write block type tags
     write_json(f"{mc_tags_path}/fences.json", create_tag(fence_tag_entries))
@@ -328,8 +333,8 @@ def main():
     print(f"  {stats['fence_slabs']} fence post slabs")
     print(f"  {stats['wall_posts']} wall posts")
     print(f"  {stats['wall_slabs']} wall post slabs")
-    print(f"  {len(axe_mineable)} blocks in mineable/axe tag")
-    print(f"  {len(pickaxe_mineable)} blocks in mineable/pickaxe tag")
+    for tool, ids in mineable.items():
+        print(f"  {len(ids)} blocks in mineable/{tool} tag")
     print(f"  {len(fence_tag_entries)} blocks in fences tag")
     print(f"  {len(wall_tag_entries)} blocks in walls tag")
 
