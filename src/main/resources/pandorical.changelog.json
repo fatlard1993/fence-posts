@@ -8,7 +8,7 @@
 			"Post slabs for the packed ice brick, snow brick, calcite, polished calcite and polished calcite brick walls; the snow brick one digs and drops with a shovel, like snow bricks."
 		],
 		"3.1.6": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"3.1.5": [
 			"Every post slab is in the creative Building Blocks tab, straight after the fence or wall it is cut from."
@@ -21,9 +21,6 @@
 		],
 		"3.1.2": [
 			"A demo to play in PvP Dimensions' onboarding."
-		],
-		"3.1.1": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"3.1.0": [
 			"Post slabs for the fences and walls that never had them: poplar, resin brick, and the cinnabar and sulfur walls."
