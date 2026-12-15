@@ -238,7 +238,7 @@ public class Main implements ModInitializer {
 	private static void registerWithItem(ResourceKey<Block> key, Block block, boolean burnable, List<Block> into) {
 		Registry.register(BuiltInRegistries.BLOCK, key.identifier(), block);
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, key.identifier());
-		Registry.register(BuiltInRegistries.ITEM, itemKey.identifier(), new BlockItem(block, new Item.Properties().setId(itemKey)));
+		Registry.register(BuiltInRegistries.ITEM, itemKey.identifier(), new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
 		into.add(block);
 		// Wooden posts spread fire like vanilla fences
 		if (burnable) FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
