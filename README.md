@@ -10,11 +10,11 @@ Sneak-click any fence or wall with an empty hand and it stands alone as a post. 
 
 ## Features
 
-- **Posts** - Sneak and click any fence or wall with an empty hand and it stands alone as a post; click again and it joins back in. Every fence and wall the game has, and any a mod adds. A post crafted in an older version becomes the fence or wall it stood for, standing alone, with the same click
-- **Post Slabs** - Half-height posts for every vanilla fence and wall (14 fences, 37 walls), stackable into a double
-- **Mixed Slabs** - With Mixed Slabs installed, a post slab goes in the empty half of any other slab
-- **Waterlogging** - Post slabs support waterlogging
-- **Fence Leads** - Click a fence holding a lead, with nothing of your own on a lead (that ties the animal up, as ever), then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it
+- **Posts**: Sneak and click any fence or wall with an empty hand and it stands alone as a post; click again and it joins back in. Every fence and wall the game has, and any a mod adds. A post crafted in an older version becomes the fence or wall it stood for, standing alone, with the same click
+- **Post Slabs**: Half-height posts for every vanilla fence and wall (14 fences, 37 walls), stackable into a double
+- **Mixed Slabs**: With Mixed Slabs installed, a post slab goes in the empty half of any other slab
+- **Waterlogging**: Post slabs support waterlogging
+- **Fence Leads**: Click a fence holding a lead, with nothing of your own on a lead (that ties the animal up, as ever), then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it
 
 ## Supported Blocks
 
