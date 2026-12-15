@@ -1,6 +1,6 @@
 # Fence Posts
 
-A Minecraft Fabric mod that lets any fence or wall stand alone as a post, with half-height post slabs.
+Sneak-click any fence or wall with an empty hand and it stands alone as a post. Half-height post slabs go under them.
 
 ## Screenshots
 
@@ -14,7 +14,7 @@ A Minecraft Fabric mod that lets any fence or wall stand alone as a post, with h
 - **Post Slabs** - Half-height posts for every vanilla fence and wall (14 fences, 37 walls), stackable into a double
 - **Mixed Slabs** - With Mixed Slabs installed, a post slab goes in the empty half of any other slab
 - **Waterlogging** - Post slabs support waterlogging
-- **Fence Leads** - Click a fence holding a lead, with nothing of your own on a lead (that ties the animal up, as ever), then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it. Players without Pandorical see it too
+- **Fence Leads** - Click a fence holding a lead, with nothing of your own on a lead (that ties the animal up, as ever), then another fence, and the lead runs from one to the other, with no chicken or boat tied on to hold it
 
 ## Supported Blocks
 
@@ -30,19 +30,21 @@ A Snow Brick post slab drops to a shovel, as snow bricks do; every other wall po
 
 ## Crafting
 
-- **1 Fence → 2 Fence Post Slabs**
-- **1 Wall → 2 Wall Post Slabs**
+- **1 Fence makes 2 Fence Post Slabs**
+- **1 Wall makes 2 Wall Post Slabs**
 
 Posts are not crafted: every fence and wall is already one, a sneak-click away.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Fence Posts goes on the server only, and **Pandorical is required there and on every player's client**: the posts are new blocks, and a client without Pandorical has no entry for them.
 
-## Development
+### Development
 
 Installing and the API for other mods are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

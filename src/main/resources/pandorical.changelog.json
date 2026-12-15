@@ -2,6 +2,7 @@
 	"overview": [
 		"Any fence or wall can stand alone as a post, with half-height post slabs to go under them."
 	],
+	"group": "Building",
 	"versions": {
 		"3.1.7": [
 			"Post slabs for the packed ice brick, snow brick, calcite, polished calcite and polished calcite brick walls; the snow brick one digs and drops with a shovel, like snow bricks."
