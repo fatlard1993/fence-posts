@@ -4,6 +4,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"3.1.8": [
+			"Every post and post slab is named in the inventory, instead of showing its raw key in a world of your own."
+		],
 		"3.1.7": [
 			"Post slabs for the packed ice brick, snow brick, calcite, polished calcite and polished calcite brick walls; the snow brick one digs and drops with a shovel, like snow bricks."
 		],
