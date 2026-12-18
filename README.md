@@ -4,7 +4,8 @@
 
 Sneak-click any fence or wall with an empty hand and it stands alone as a post. Half-height post slabs go under them.
 
-![Fence posts](images/screenshot2.png) ![Wall posts](images/screenshot3.png)
+![An oak fence with posts of different heights along it, and a post standing on its own beside it](images/screenshot2.jpg)
+![A cobblestone wall with posts of different heights along it, and a short post standing on its own in front](images/screenshot3.jpg)
 
 ## Features
 
