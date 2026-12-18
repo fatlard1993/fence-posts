@@ -1,5 +1,7 @@
 # Fence Posts
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/fence-posts"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Sneak-click any fence or wall with an empty hand and it stands alone as a post. Half-height post slabs go under them.
 
 ## Screenshots
