@@ -4,6 +4,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"3.1.10": [
+			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+		],
 		"3.1.8": [
 			"Every post and post slab is named in the inventory, instead of showing its raw key in a world of your own."
 		],
